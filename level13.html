@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillUp</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #0f0f0f;
+            color: #fff;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #aaa;
+            text-decoration: none;
+        }
+
+        .nav-btn {
+            background: #4da3ff;
+            padding: 8px 16px;
+            border-radius: 20px;
+        }
+
+        /* HERO */
+        .hero {
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .hero h1 {
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            color: #aaa;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 25px;
+            border: none;
+            cursor: pointer;
+            margin: 5px;
+        }
+
+        .primary {
+            background: #4da3ff;
+            color: #fff;
+        }
+
+        .secondary {
+            background: #222;
+            color: #fff;
+        }
+
+        /* FEATURES */
+        .section {
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .cards {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .card {
+            background: #1a1a1a;
+            padding: 20px;
+            border-radius: 15px;
+            width: 220px;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border: 1px solid #4da3ff;
+        }
+
+        /* STEPS */
+        .steps {
+            margin-top: 20px;
+            color: #aaa;
+        }
+
+        /* COURSES */
+        .course-card {
+            background: #1a1a1a;
+            padding: 20px;
+            border-radius: 15px;
+            width: 200px;
+        }
+
+        /* TESTIMONIAL */
+        .testimonial {
+            color: #aaa;
+            margin-top: 15px;
+        }
+
+        /* CTA */
+        .cta {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        /* FOOTER */
+        .footer {
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid #222;
+            color: #777;
+        }
+
+        /* MOBILE */
+        @media(max-width:768px) {
+            .hero h1 {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+        <h2>SkillUp 🚀</h2>
+
+        <div class="nav-links">
+            <a href="#">Home</a>
+            <a href="#">Courses</a>
+            <a href="#">Pricing</a>
+            <a href="#">Login</a>
+            <a class="nav-btn" href="#">Get Started</a>
+        </div>
+    </div>
+
+    <!-- HERO -->
+    <div class="hero">
+        <h1>Learn Skills. Build Future. Get Job Ready.</h1>
+        <p>Step-by-step learning system that takes you from zero to pro</p>
+
+        <button class="btn primary">Start Learning Now</button>
+        <button class="btn secondary">Watch Demo</button>
+    </div>
+
+    <!-- FEATURES -->
+    <div class="section">
+        <h2>Why Choose Us?</h2>
+
+        <div class="cards">
+            <div class="card">📘 Step-by-step Learning</div>
+            <div class="card">🎯 Real Projects</div>
+            <div class="card">📊 Progress Tracking</div>
+            <div class="card">💼 Job Ready Skills</div>
+        </div>
+    </div>
+
+    <!-- HOW IT WORKS -->
+    <div class="section">
+        <h2>How It Works</h2>
+
+        <div class="steps">
+            1. Choose Skill → 2. Learn → 3. Complete Tasks → 4. Get Certificate
+        </div>
+    </div>
+
+    <!-- COURSES -->
+    <div class="section">
+        <h2>Top Courses</h2>
+
+        <div class="cards">
+            <div class="course-card">Web Development<br><button class="btn primary">Start</button></div>
+            <div class="course-card">Data Entry<br><button class="btn primary">Start</button></div>
+            <div class="course-card">UI/UX Design<br><button class="btn primary">Start</button></div>
+            <div class="course-card">Python Basics<br><button class="btn primary">Start</button></div>
+        </div>
+    </div>
+
+    <!-- TESTIMONIAL -->
+    <div class="section">
+        <h2>What Students Say</h2>
+
+        <div class="testimonial">
+            "This platform helped me gain confidence in coding!" - Student A
+        </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="cta">
+        <h2>Start Your Journey Today</h2>
+        <button class="btn primary">Join Free</button>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+        <h3>SkillUp 🚀</h3>
+        <p>Learn | Build | Earn</p>
+        <br>
+        About | Contact | Privacy
+        <br><br>
+        © 2026 SkillUp
+    </div>
+
+</body>
+
+</html>

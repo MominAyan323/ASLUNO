@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Level 1 - Internet Basics</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap');
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: radial-gradient(circle at top, #111, #0a0a0a);
+            color: #fff;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            padding: 30px 20px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .title {
+            font-size: 32px;
+            color: #5da9ff;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #aaa;
+            margin-bottom: 20px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 25px;
+            border-radius: 16px;
+            backdrop-filter: blur(10px);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+        }
+
+        /* FLOW VISUAL */
+        .flow {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 30px;
+            position: relative;
+        }
+
+        .node {
+            text-align: center;
+            padding: 15px;
+            border-radius: 12px;
+            background: #1a1a1a;
+            width: 120px;
+            transition: 0.3s;
+        }
+
+        .node.active {
+            background: #5da9ff;
+        }
+
+        .line {
+            flex: 1;
+            height: 3px;
+            background: #333;
+            margin: 0 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pulse {
+            position: absolute;
+            width: 20px;
+            height: 3px;
+            background: #5da9ff;
+            animation: move 1s linear forwards;
+        }
+
+        @keyframes move {
+            from {
+                left: -20px;
+            }
+
+            to {
+                left: 100%;
+            }
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(45deg, #5da9ff, #2d7cff);
+            color: white;
+            cursor: pointer;
+        }
+
+        /* TERMINAL */
+        .terminal {
+            background: #000;
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 20px;
+            font-family: monospace;
+            min-height: 120px;
+            color: #0f0;
+        }
+
+        /* INPUT */
+        input {
+            width: 70%;
+            padding: 12px;
+            border-radius: 10px;
+            border: none;
+            margin-top: 10px;
+        }
+
+        .next-btn {
+            display: inline-block;
+            margin-top: 20px;
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+            padding: 12px 28px;
+            border-radius: 30px;
+            color: #fff;
+            font-weight: 600;
+            text-decoration: none;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 18px rgba(34, 197, 94, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Hover */
+        .next-btn:hover {
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 10px 25px rgba(34, 197, 94, 0.5);
+        }
+
+        /* Click */
+        .next-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Shine animation */
+        .next-btn::before {
+            content: "";
+            position: absolute;
+            width: 120%;
+            height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            top: 0;
+            left: -120%;
+            transition: 0.6s;
+        }
+
+        .next-btn:hover::before {
+            left: 120%;
+        }
+
+        /* POPUP */
+        .popup {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(6px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .popup.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .popup-box {
+            background: #111;
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+        }
+
+        @media(max-width:700px) {
+            .flow {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .line {
+                width: 3px;
+                height: 40px;
+            }
+
+            from {
+                transform: scale(0.7);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- INTRO -->
+        <div class="section">
+            <div class="title">Level 1: Internet & Server Basics 🌐</div>
+            <div class="subtitle">Understand how a website travels to your screen.</div>
+
+            <div class="card">
+                When you open a website, something powerful happens behind the scenes.
+                Your device sends a request, the internet carries it, and a server responds with data.
+                <br><br>
+                Let’s visualize it.
+            </div>
+        </div>
+
+        <!-- INTERNET EXPLANATION -->
+        <div class="section card">
+            The internet is simply a massive network of connected computers.
+            Every time you open a website, your browser communicates with another computer somewhere in the world.
+            <br><br>
+            Think of it like sending a message — but instead of a chat app, it's your browser talking to a server.
+        </div>
+
+        <!-- VISUAL FLOW -->
+        <div class="section">
+            <div class="title">Watch It Happen</div>
+
+            <div class="card">
+                <div class="flow">
+                    <div class="node" id="user">YOU</div>
+                    <div class="line" id="l1"></div>
+                    <div class="node" id="internet">INTERNET</div>
+                    <div class="line" id="l2"></div>
+                    <div class="node" id="server">SERVER</div>
+                </div>
+
+                <button onclick="runFlow()">Send Request</button>
+
+                <div class="terminal" id="log"></div>
+            </div>
+        </div>
+
+        <!-- SERVER -->
+        <div class="section card">
+            A server is a powerful computer that stores websites and data.
+            When your request reaches it, the server processes it and sends back what you asked for.
+            <br><br>
+            Like ordering food in a restaurant — you place an order, and the kitchen sends it back.
+        </div>
+
+        <!-- PRACTICAL -->
+        <div class="section">
+            <div class="title">Try It Yourself</div>
+
+            <div class="card">
+                <input id="siteInput" placeholder="Enter a website (example.com)">
+                <br>
+                <button onclick="simulateReal()">Send Request</button>
+
+                <div class="terminal" id="realLog"></div>
+            </div>
+        </div>
+
+        <!-- COMPLETE -->
+        <div class="section card">
+            You now understand the core of how the web works.
+            <br><br>
+            <button onclick="complete()">Complete Level</button>
+        </div>
+
+    </div>
+
+    <!-- POPUP -->
+    <div class="popup" id="popup">
+        <div class="popup-box">
+            <h2>🔥 Level Completed!</h2>
+            <p>You are ready for the next level.</p>
+
+            <a href="level2.html" class="next-btn">
+                🚀 Go to Next Level
+            </a>
+        </div>
+    </div>
+
+    <script>
+        function log(msg) {
+            document.getElementById("log").innerHTML += msg + "<br>";
+        }
+
+        function pulse(lineId) {
+            let line = document.getElementById(lineId);
+            let p = document.createElement("div");
+            p.className = "pulse";
+            line.appendChild(p);
+            setTimeout(() => p.remove(), 1000);
+        }
+
+        function runFlow() {
+            document.getElementById("log").innerHTML = "";
+
+            let user = document.getElementById("user");
+            let internet = document.getElementById("internet");
+            let server = document.getElementById("server");
+
+            user.classList.add("active");
+            log("Request initiated from your browser...");
+
+            setTimeout(() => {
+                pulse("l1");
+                internet.classList.add("active");
+                log("Traveling through the internet...");
+            }, 1000);
+
+            setTimeout(() => {
+                pulse("l2");
+                server.classList.add("active");
+                log("Server received the request...");
+            }, 2000);
+
+            setTimeout(() => {
+                log("Server is processing your request...");
+            }, 3000);
+
+            setTimeout(() => {
+                log("Response sent back to your browser!");
+                user.classList.remove("active");
+                internet.classList.remove("active");
+                server.classList.remove("active");
+            }, 4000);
+        }
+
+        function simulateReal() {
+            let input = document.getElementById("siteInput").value;
+            let logBox = document.getElementById("realLog");
+            logBox.innerHTML = "";
+
+            logBox.innerHTML += "> Connecting to " + input + "<br>";
+
+            setTimeout(() => logBox.innerHTML += "> Sending request...<br>", 1000);
+            setTimeout(() => logBox.innerHTML += "> Server processing...<br>", 2000);
+            setTimeout(() => logBox.innerHTML += "> Receiving data...<br>", 3000);
+            setTimeout(() => logBox.innerHTML += "> Website loaded successfully!<br>", 4000);
+        }
+
+        function complete() {
+            document.getElementById("popup").classList.add("active");
+        }
+    </script>
+
+</body>
+
+</html>

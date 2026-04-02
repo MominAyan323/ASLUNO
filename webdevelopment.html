@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dev Career Experience PRO</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif
+        }
+
+        body {
+            background: #0f0f0f;
+            color: #fff;
+            overflow-x: hidden
+        }
+
+        section {
+            padding: 80px 20px;
+            max-width: 1100px;
+            margin: auto
+        }
+
+        h1 {
+            font-size: 3rem
+        }
+
+        h2 {
+            font-size: 2rem
+        }
+
+        p {
+            color: #aaa
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            padding: 14px 32px;
+            border-radius: 50px;
+            color: #fff;
+            font-weight: 600;
+            text-decoration: none;
+            letter-spacing: 0.5px;
+            transition: all 0.35s ease;
+            box-shadow: 0 8px 20px rgba(124, 58, 237, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Hover effect */
+        .btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 12px 25px rgba(124, 58, 237, 0.5);
+        }
+
+        /* Click effect */
+        .btn:active {
+            transform: scale(0.96);
+        }
+
+        /* Glow animation */
+        .btn::before {
+            content: "";
+            position: absolute;
+            width: 120%;
+            height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            top: 0;
+            left: -120%;
+            transition: 0.6s;
+        }
+
+        .btn:hover::before {
+            left: 120%;
+        }
+
+        .card {
+            background: #1a1a1a;
+            padding: 20px;
+            border-radius: 20px;
+            transition: .3s
+        }
+
+        .card:hover {
+            transform: translateY(-5px)
+        }
+
+        .grid {
+            display: grid;
+            gap: 20px
+        }
+
+        .grid-3 {
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr))
+        }
+
+        .hero {
+            text-align: center
+        }
+
+        .hero h1 {
+            background: linear-gradient(45deg, #fff, #aaa);
+            -webkit-background-clip: text;
+            color: transparent
+        }
+
+        .split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px
+        }
+
+        @media(max-width:768px) {
+            .split {
+                grid-template-columns: 1fr
+            }
+        }
+
+        .preview {
+            background: #fff;
+            color: #000;
+            border-radius: 20px;
+            padding: 20px;
+            min-height: 260px;
+            transition: .3s
+        }
+
+        .progress-wrap {
+            margin-top: 20px
+        }
+
+        .progress-bar {
+            height: 10px;
+            background: #333;
+            border-radius: 20px
+        }
+
+        .progress {
+            height: 10px;
+            background: #7c3aed;
+            width: 0%;
+            border-radius: 20px;
+            transition: .4s
+        }
+
+        .fade {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: .6s
+        }
+
+        .fade.show {
+            opacity: 1;
+            transform: none
+        }
+
+        .badge {
+            display: inline-block;
+            background: #1f1f1f;
+            padding: 6px 12px;
+            border-radius: 20px;
+            margin-top: 10px;
+            font-size: 13px
+        }
+
+        .footer {
+            text-align: center;
+            color: #777;
+            padding: 40px
+        }
+    </style>
+</head>
+
+<body>
+
+    <section class="hero fade">
+        <h1>Become a Website Developer</h1>
+        <p>Build real websites, create digital products, and start your journey today</p>
+
+        <div class="grid grid-3">
+            <div class="card">⏱ 2–4 Months</div>
+            <div class="card">💰 ₹10k–₹50k</div>
+            <div class="card">🧠 HTML, CSS, JS</div>
+        </div>
+
+        <br>
+        <button class="btn" onclick="scrollToDemo()">Try Real Demo</button>
+    </section>
+
+    <section class="fade">
+        <h2>What Does a Developer Do?</h2>
+        <div class="grid grid-3">
+            <div class="card">💻 Build Websites</div>
+            <div class="card">🎨 Design UI</div>
+            <div class="card">⚡ Add Logic</div>
+            <div class="card">🐞 Debug</div>
+        </div>
+    </section>
+
+    <section id="demo" class="fade">
+        <h2>Live Demo</h2>
+        <p>Control the website like a real developer</p>
+
+        <div class="split">
+            <div>
+                <button class="btn" onclick="changeText()">Change Text</button><br><br>
+                <button class="btn" onclick="changeBg()">Random Color</button><br><br>
+                <button class="btn" onclick="addBtn()">Add Button</button><br><br>
+                <button class="btn" onclick="resetDemo()">Reset</button>
+            </div>
+
+            <div class="preview" id="preview">
+                <h3 id="heading">My First Website</h3>
+                <p>This is my website</p>
+                <button>Click</button>
+            </div>
+        </div>
+
+        <p class="badge">This is how real developers edit websites</p>
+    </section>
+
+    <section class="fade">
+        <h2>1-Minute Challenge</h2>
+        <p>Complete all actions</p>
+        <p id="challenge" class="badge">0/3 Completed</p>
+    </section>
+
+    <section class="fade" style="text-align:center">
+        <h2>Did You Enjoy?</h2>
+        <button class="btn">Yes 👍</button>
+        <button class="btn">Not sure 🤔</button>
+    </section>
+
+    <section class="fade">
+        <h2>Start Learning Instantly</h2>
+        <p>No signup needed</p>
+
+        <div class="progress-wrap">
+            <p id="stepLabel">Step 1 of 3</p>
+            <div class="progress-bar">
+                <div class="progress" id="bar"></div>
+            </div>
+        </div>
+
+        <br>
+
+        <div id="step1">
+            <h3>Type Your Name</h3>
+            <input id="input" placeholder="Your name"
+                style="width:100%;padding:12px;border-radius:10px;border:none"><br><br>
+            <button class="btn" onclick="nextStep1()">Apply</button>
+        </div>
+
+        <div id="step2" style="display:none">
+            <h3>Change Color</h3>
+            <button class="btn" onclick="nextStep2()">Apply Color</button>
+        </div>
+
+        <div id="step3" style="display:none">
+            <h3>Add Element</h3>
+            <button class="btn" onclick="nextStep3()">Add Button</button>
+        </div>
+
+        <p id="final" style="display:none;color:#4ade80">🚀 You built your first mini website!</p>
+    </section>
+
+    <section class="fade">
+        <h2>Next Steps</h2>
+        <div class="grid grid-3">
+            <div class="card">HTML</div>
+            <div class="card">CSS</div>
+            <div class="card">JS</div>
+            <div class="card">Projects</div>
+            <div class="card">Portfolio</div>
+        </div>
+    </section>
+
+    <section class="fade" style="text-align:center">
+        <h2>Start Your Journey 🚀</h2>
+        <a class="btn" href="website/level1.html">Early Access</a>
+    </section>
+
+    <div class="footer">Made for students who want real clarity</div>
+
+    <script>
+        let actions = 0;
+        let original = document.getElementById('preview').innerHTML;
+
+        function scrollToDemo() { document.getElementById('demo').scrollIntoView({ behavior: 'smooth' }) }
+
+        function updateChallenge() { document.getElementById('challenge').innerText = actions + '/3 Completed' }
+
+        function changeText() { document.getElementById('heading').innerText = 'I am Developer 🚀'; actions++; updateChallenge() }
+
+        function changeBg() { document.getElementById('preview').style.background = '#' + Math.floor(Math.random() * 16777215).toString(16); actions++; updateChallenge() }
+
+        function addBtn() { let b = document.createElement('button'); b.innerText = 'New'; document.getElementById('preview').appendChild(b); actions++; updateChallenge() }
+
+        function resetDemo() { document.getElementById('preview').innerHTML = original; actions = 0; updateChallenge() }
+
+        let step = 1;
+        function updateBar() { document.getElementById('bar').style.width = (step - 1) * 50 + '%'; document.getElementById('stepLabel').innerText = 'Step ' + step + ' of 3' }
+
+        function nextStep1() { document.getElementById('heading').innerText = document.getElementById('input').value || 'My Site'; step = 2; document.getElementById('step2').style.display = 'block'; updateBar() }
+
+        function nextStep2() { document.body.style.background = '#1f2937'; step = 3; document.getElementById('step3').style.display = 'block'; updateBar() }
+
+        function nextStep3() { addBtn(); document.getElementById('final').style.display = 'block'; updateBar() }
+
+        updateBar();
+
+        // scroll animations
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('show') } })
+        })
+
+        document.querySelectorAll('.fade').forEach(el => observer.observe(el));
+    </script>
+
+</body>
+
+</html>

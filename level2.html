@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Level 2 - VS Code</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap');
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: #0f0f0f;
+            color: #fff;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .title {
+            font-size: 30px;
+            color: #4da3ff;
+        }
+
+        .card {
+            background: #1a1a1a;
+            padding: 25px;
+            border-radius: 16px;
+            margin-top: 15px;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+        }
+
+        button {
+            background: #4da3ff;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 10px;
+            color: white;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        /* STEPS */
+        .step {
+            background: #222;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 10px 0;
+        }
+
+        /* INSTALL */
+        .progress {
+            width: 100%;
+            height: 10px;
+            background: #222;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 15px;
+        }
+
+        .bar {
+            height: 100%;
+            width: 0%;
+            background: #4da3ff;
+            transition: 0.3s;
+        }
+
+        /* MOCK UI */
+        .vscode {
+            display: flex;
+            height: 200px;
+            margin-top: 15px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .sidebar {
+            width: 20%;
+            background: #111;
+        }
+
+        .editor {
+            flex: 1;
+            background: #1e1e1e;
+            padding: 10px;
+        }
+
+        .terminal {
+            height: 60px;
+            background: #000;
+        }
+
+        /* CODE EDITOR */
+        .codebox {
+            background: #000;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 15px;
+            font-family: monospace;
+        }
+
+        .next-btn {
+            display: inline-block;
+            margin-top: 20px;
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+            padding: 12px 28px;
+            border-radius: 30px;
+            color: #fff;
+            font-weight: 600;
+            text-decoration: none;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 18px rgba(34, 197, 94, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Hover */
+        .next-btn:hover {
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 10px 25px rgba(34, 197, 94, 0.5);
+        }
+
+        /* Click */
+        .next-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Shine animation */
+        .next-btn::before {
+            content: "";
+            position: absolute;
+            width: 120%;
+            height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            top: 0;
+            left: -120%;
+            transition: 0.6s;
+        }
+
+        .next-btn:hover::before {
+            left: 120%;
+        }
+
+        /* POPUP */
+        .popup {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(6px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .popup.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .popup-box {
+            background: #111;
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+        }
+
+        @media(max-width:700px) {
+            .flow {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .line {
+                width: 3px;
+                height: 40px;
+            }
+
+            from {
+                transform: scale(0.7);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- INTRO -->
+        <div class="section">
+            <div class="title">Level 2: VS Code Setup 💻</div>
+            <p>Now you are entering the coding world.</p>
+            <small>After this level, you will be ready to write your first code.</small>
+        </div>
+
+        <!-- WHAT IS VS CODE -->
+        <div class="section card">
+            VS Code (Visual Studio Code) is a code editor where we write programs.
+            It is a free software made by Microsoft.
+            <br><br>
+            Developers use it to build websites and apps.
+            <br><br>
+            It is fast, lightweight, and supports powerful extensions.
+        </div>
+
+        <!-- WHY -->
+        <div class="section card">
+            You can write code in Notepad, but VS Code makes coding much easier.
+            <br><br>
+            It highlights your code, shows errors, gives suggestions, and even lets you preview your work live.
+        </div>
+
+        <!-- INSTALL STEPS -->
+        <div class="section">
+            <div class="title">Install VS Code</div>
+
+            <div class="card">
+                <div class="step">1. Open your browser</div>
+                <div class="step">2. Search: VS Code download</div>
+                <div class="step">3. Open official website</div>
+                <div class="step">4. Click Download</div>
+                <div class="step">5. Open file</div>
+                <div class="step">6. Click Next → Install</div>
+            </div>
+        </div>
+
+        <!-- INSTALL SIM -->
+        <div class="section">
+            <div class="title">Installation Simulation</div>
+
+            <div class="card">
+                <button onclick="download()">Download VS Code</button>
+                <button onclick="install()">Install Now</button>
+
+                <div class="progress">
+                    <div class="bar" id="bar"></div>
+                </div>
+
+                <p id="installText"></p>
+            </div>
+        </div>
+
+        <!-- INTERFACE -->
+        <div class="section">
+            <div class="title">VS Code Interface</div>
+
+            <div class="card">
+                <div class="vscode">
+                    <div class="sidebar"></div>
+                    <div class="editor">Code Editor</div>
+                </div>
+                <div class="terminal"></div>
+
+                <p>
+                    Left side is File Explorer.
+                    Center is Code Editor.
+                    Bottom is Terminal.
+                    <br><br>
+                    This is where you will write and run your code.
+                </p>
+            </div>
+        </div>
+
+        <!-- FIRST PROJECT -->
+        <div class="section card">
+            Create a folder called <b>my-first-project</b>
+            Open it in VS Code → Create a file → name it <b>index.html</b>
+        </div>
+
+        <!-- PRACTICAL -->
+        <div class="section">
+            <div class="title">Try It Yourself</div>
+
+            <div class="card">
+                <div class="codebox" id="codeBox">
+                    &lt;h1&gt;Hello World&lt;/h1&gt;
+                </div>
+
+                <button onclick="editCode()">Edit Text</button>
+            </div>
+        </div>
+
+        <!-- REAL FEEL -->
+        <div class="section card">
+            This is your first code.
+            <br><br>
+            You just started coding 🎉
+        </div>
+
+        <!-- COMPLETE -->
+        <div class="section card">
+            <button onclick="complete()">Complete Level</button>
+        </div>
+
+    </div>
+
+    <!-- POPUP -->
+    <div class="popup" id="popup">
+        <div class="popup-box">
+            <h2>🔥 Leve2 Completed!</h2>
+            <p>You are ready for the next level.</p>
+
+            <a href="level3.html" class="next-btn">
+                🚀 Go to Next Level
+            </a>
+        </div>
+    </div>
+
+    <script>
+        function download() {
+            document.getElementById("installText").innerText = "Downloading...";
+        }
+
+        function install() {
+            let bar = document.getElementById("bar");
+            let text = document.getElementById("installText");
+
+            let width = 0;
+            let interval = setInterval(() => {
+                width += 10;
+                bar.style.width = width + "%";
+
+                text.innerText = "Installing... " + width + "%";
+
+                if (width >= 100) {
+                    clearInterval(interval);
+                    text.innerText = "Installation Complete!";
+                }
+            }, 300);
+        }
+
+        function editCode() {
+            let name = prompt("Enter your name:");
+            if (name) {
+                document.getElementById("codeBox").innerHTML =
+                    "&lt;h1&gt;Hello " + name + "&lt;/h1&gt;";
+            }
+        }
+
+        function complete() {
+            document.getElementById("popup").classList.add("active");
+        }
+    </script>
+
+</body>
+
+</html>
