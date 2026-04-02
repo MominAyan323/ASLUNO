@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Skills Startup Landing</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ===== RESET ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #0d0d0d;
+            color: #fff;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== HEADER ===== */
+        #header {
+            width: 100%;
+            text-align: center;
+            padding: 20px 0;
+            background: #0d0d0d;
+            /* Dark background */
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        #header h1 {
+            color: #7f5af0;
+            /* Accent color */
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        /* ===== BUTTON ===== */
+        .btn {
+            background: linear-gradient(90deg, #7f5af0, #a37df0);
+            color: #fff;
+            padding: 14px 32px;
+            border-radius: 40px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 15px rgba(127, 90, 240, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 20px rgba(127, 90, 240, 0.5);
+        }
+
+        /* ===== HERO ===== */
+        #hero {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 120px 20px 80px;
+            background: linear-gradient(135deg, #1c0f3b, #0f0f0f);
+            border-bottom-left-radius: 50px;
+            border-bottom-right-radius: 50px;
+        }
+
+        #hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            background: linear-gradient(90deg, #7f5af0, #a37df0);
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        #hero p {
+            font-size: 1.2rem;
+            color: #ccc;
+            max-width: 700px;
+            margin-bottom: 25px;
+        }
+
+        #hero .trust-text {
+            font-size: 1rem;
+            color: #aaa;
+            margin-top: 10px;
+        }
+
+        /* ===== SECTIONS ===== */
+        section {
+            padding: 80px 0;
+        }
+
+        section h2 {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+            color: #fff;
+        }
+
+        section p {
+            text-align: center;
+            color: #ccc;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* ===== PROBLEM ===== */
+        .problem-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+            justify-items: center;
+            margin-top: 40px;
+        }
+
+        .problem-item {
+            text-align: center;
+            background: #1a1a1a;
+            padding: 30px;
+            border-radius: 20px;
+            transition: transform 0.3s, background 0.3s;
+        }
+
+        .problem-item:hover {
+            transform: translateY(-5px);
+            background: #222;
+        }
+
+        .problem-item i {
+            font-size: 2.5rem;
+            color: #7f5af0;
+            margin-bottom: 15px;
+        }
+
+        .problem-item p {
+            color: #ccc;
+            font-weight: 500;
+        }
+
+        /* ===== SOLUTION ===== */
+        .solution-highlights {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .highlight {
+            background: #1a1a1a;
+            padding: 30px;
+            border-radius: 25px;
+            text-align: center;
+            font-weight: 500;
+            transition: all 0.3s;
+            box-shadow: 0 8px 20px rgba(127, 90, 240, 0.2);
+        }
+
+        .highlight:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(127, 90, 240, 0.4);
+            color: #7f5af0;
+        }
+
+        /* ===== SKILLS ===== */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .skill-card {
+            background: #1a1a1a;
+            padding: 30px;
+            border-radius: 25px;
+            text-align: center;
+            transition: all 0.3s;
+            box-shadow: 0 6px 15px rgba(127, 90, 240, 0.15);
+            cursor: pointer;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 25px rgba(127, 90, 240, 0.4);
+        }
+
+        .skill-card i {
+            font-size: 2rem;
+            color: #7f5af0;
+            margin-bottom: 15px;
+        }
+
+        .skill-card h3 {
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        /* ===== FORM ===== */
+        #form-section {
+            background: #121212;
+            padding: 80px 20px;
+            border-radius: 30px;
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(127, 90, 240, 0.2);
+        }
+
+        #form-section h2 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        #form-section p {
+            font-size: 1rem;
+            color: #aaa;
+        }
+
+        #form-section form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        #form-section input,
+        #form-section select {
+            padding: 14px 18px;
+            border-radius: 15px;
+            border: none;
+            background: #1a1a1a;
+            color: #fff;
+        }
+
+        #form-section input::placeholder {
+            color: #888;
+        }
+
+        #form-section .success-msg {
+            color: #7f5af0;
+            font-weight: 600;
+            margin-top: 15px;
+            display: none;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: #888;
+            font-size: 0.9rem;
+            border-top: 1px solid #222;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media(max-width:768px) {
+            #hero h1 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+    <header id="header">
+        <div class="container">
+            <h1>ASLUNO</h1>
+        </div>
+    </header>
+    <!-- HERO -->
+    <section id="hero">
+        <h1>Learn IT Skills Step-by-Step</h1>
+        <p>Website Development, App Development, UI/UX Design, Graphic Design — clear roadmap + daily tasks to help you
+            build real skills and start earning.</p>
+        <button class="btn" onclick="document.getElementById('form-section').scrollIntoView({behavior:'smooth'})">Join
+            Early Access</button>
+        <div class="trust-text">Join 100+ students building their skills</div>
+    </section>
+
+    <!-- PROBLEM -->
+    <section id="problem">
+        <h2>Struggling to Learn Skills?</h2>
+        <div class="problem-items">
+            <div class="problem-item"><i class="fas fa-question-circle"></i>
+                <p>Don't know where to start</p>
+            </div>
+            <div class="problem-item"><i class="fas fa-times-circle"></i>
+                <p>Courses are never completed</p>
+            </div>
+            <div class="problem-item"><i class="fas fa-compass"></i>
+                <p>No clear roadmap or direction</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOLUTION -->
+    <section id="solution">
+        <h2>We Make Learning Simple</h2>
+        <p>Get a clear step-by-step roadmap, daily tasks, and guidance so you can actually complete your skill and start
+            earning.</p>
+        <div class="solution-highlights">
+            <div class="highlight">Step-by-step roadmap</div>
+            <div class="highlight">Daily actionable tasks</div>
+            <div class="highlight">Clear direction</div>
+            <div class="highlight">Focus on completion</div>
+        </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+        <h2>Choose Your Skill</h2>
+        <div class="skills-grid">
+
+            <a href="webdevelopment.html" class="skill-card">
+                <i class="fas fa-code"></i>
+                <h3>Website Development</h3>
+                <p>Learn to build real websites from scratch</p>
+            </a>
+
+            <a href="app-dev.html" class="skill-card">
+                <i class="fas fa-mobile-alt"></i>
+                <h3>App Development</h3>
+                <p>Create mobile apps step-by-step</p>
+            </a>
+
+            <a href="uiux.html" class="skill-card">
+                <i class="fas fa-pencil-ruler"></i>
+                <h3>UI/UX Design</h3>
+                <p>Design modern and user-friendly interfaces</p>
+            </a>
+
+            <a href="graphic.html" class="skill-card">
+                <i class="fas fa-paint-brush"></i>
+                <h3>Graphic Design</h3>
+                <p>Create stunning visuals and designs</p>
+            </a>
+
+        </div>
+    </section>
+
+    <!-- FORM -->
+    <section id="form-section">
+        <h2>Be the First to Try 🚀</h2>
+        <p>Limited early access — join now and start your journey</p>
+        <form id="earlyAccessForm">
+            <div id="successAlert" style="
+    display:none;
+    margin-top:20px;
+    padding:15px;
+    border-radius:12px;
+    background:#16a34a;
+    color:#fff;
+    font-weight:600;
+">
+                ✅ Form successfully submit !
+            </div>
+            <input type="text" name="name" placeholder="Your Name" required>
+            <input type="email" name="email" placeholder="Your Email" required>
+            <input type="text" name="whatsapp" placeholder="Your WhatsApp" required>
+            <select name="skill" required>
+                <option value="">Select Skill</option>
+                <option value="Website Development">Website Development</option>
+                <option value="App Development">App Development</option>
+                <option value="UI/UX Design">UI/UX Design</option>
+                <option value="Graphic Design">Graphic Design</option>
+            </select>
+            <button type="submit" class="btn">Get Early Access</button>
+            <div class="success-msg" id="successMsg">You are in! We will contact you soon 🚀</div>
+        </form>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>Made for students who want to build skills and earn.</footer>
+
+    <script>
+        const form = document.getElementById('earlyAccessForm');
+        const successMsg = document.getElementById('successMsg');
+        const successAlert = document.getElementById('successAlert');
+
+        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwPf2dzL9-XlvweRluLmG-wZ7_WJravlVRQ6BjMrQaL7WpqEELrDf5Cc8wyhvC4FBrn/exec';
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const formData = new FormData(form);
+
+            try {
+                const response = await fetch(GOOGLE_SCRIPT_URL, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const result = await response.text();
+                console.log("Server Response:", result);
+
+                // ✅ SUCCESS SHOW
+                successAlert.style.display = 'block';
+
+                // old msg hide (optional)
+                successMsg.style.display = 'none';
+
+                form.reset();
+
+                // auto hide after 3 sec
+                setTimeout(() => {
+                    successAlert.style.display = 'none';
+                }, 3000);
+
+            } catch (err) {
+                console.error("ERROR:", err);
+                alert("Network error");
+            }
+        });
+    </script>
+
+</body>
+
+</html>
